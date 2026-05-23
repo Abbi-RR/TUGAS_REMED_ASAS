@@ -30,6 +30,10 @@ export const SkillDataProvider = ({
 
   const animationDelay = 0.1;
 
+  const scale = 1.2;
+  const renderedWidth = Math.round(width * scale);
+  const renderedHeight = Math.round(height * scale);
+
   return (
     <motion.div
       ref={ref}
@@ -38,8 +42,15 @@ export const SkillDataProvider = ({
       animate={inView ? "visible" : "hidden"}
       custom={index}
       transition={{ delay: index * animationDelay }}
+      className="flex items-center justify-center"
     >
-      <Image src={`/skills/${src}`} width={width} height={height} alt={name} />
+      <Image
+        src={`/skills/${src}`}
+        width={renderedWidth}
+        height={renderedHeight}
+        alt={name}
+        className="transition-transform duration-300 hover:scale-105"
+      />
     </motion.div>
   );
 };

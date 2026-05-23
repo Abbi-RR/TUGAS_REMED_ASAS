@@ -24,7 +24,7 @@ export const HeroContent = () => {
         >
           <SparklesIcon className="text-[#b49bff] mr-[10px] h-5 w-5" />
           <h1 className="Welcome-text text-[13px]">
-            Fullstack Developer Portfolio
+            Frontend Developer Portfolio
           </h1>
         </motion.div>
 
@@ -45,8 +45,8 @@ export const HeroContent = () => {
           variants={slideInFromLeft(0.8)}
           className="text-lg text-gray-400 my-5 max-w-[600px]"
         >
-          I&apos;m a Full Stack Software Engineer with experience in Website,
-          Mobile, and Software development. Check out my projects and skills.
+          I&apos;m a Front-End Software Engineer with experience in Website,
+          Design, and UI UX Development. Check out my projects and skills.
         </motion.p>
 
         <motion.a
@@ -59,16 +59,25 @@ export const HeroContent = () => {
 
       <motion.div
         variants={slideInFromRight(0.8)}
-        className="w-full h-full flex justify-center items-center"
+        className="w-full h-full flex justify-center items-center group"
       >
-        <Image
-          src="/hero-bg.svg"
-          alt="work icons"
-          height={650}
-          width={650}
-          draggable={false}
-          className="select-none"
-        />
+        <div className="relative w-full max-w-[450px] overflow-hidden rounded-[32px] transition-all duration-300 group-hover:shadow-[0_0_60px_rgba(112,66,248,0.6)] group-hover:brightness-110">
+          <Image
+            src="/hero-bg.png"
+            alt="work icons"
+            height={650}
+            width={650}
+            draggable={false}
+            className="select-none w-full h-auto transition-all duration-300 group-hover:scale-105"
+            style={{
+              maskImage:
+                'radial-gradient(circle at center, rgba(0,0,0,1) 50%, rgba(0,0,0,0.3) 85%, rgba(0,0,0,0) 100%)',
+              WebkitMaskImage:
+                'radial-gradient(circle at center, rgba(0,0,0,1) 50%, rgba(0,0,0,0.3) 85%, rgba(0,0,0,0) 100%)',
+              opacity: 0.8,
+            }}
+          />
+        </div>
       </motion.div>
     </motion.div>
   );
